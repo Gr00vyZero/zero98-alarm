@@ -7,10 +7,10 @@ A clock and alarms for the [M5Stack CardputerZero](https://docs.m5stack.com/en/C
 ![screenshot](store/screenshots/screenshot-0.png)
 
 ## Install
-Download `zero98-alarm_1.2.0-1_arm64.deb` from [Releases](https://github.com/Gr00vyZero/zero98-alarm/releases), then on the CardputerZero:
+Download `zero98-alarm_1.2.1-1_arm64.deb` from [Releases](https://github.com/Gr00vyZero/zero98-alarm/releases), then on the CardputerZero:
 
 ```
-sudo apt install ~/Downloads/zero98-alarm_1.2.0-1_arm64.deb
+sudo apt install ~/Downloads/zero98-alarm_1.2.1-1_arm64.deb
 ```
 
 ## Using it
