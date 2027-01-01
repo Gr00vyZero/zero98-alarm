@@ -49,12 +49,18 @@ check("battery cached for 30 s", app.battery.read(time.monotonic()) == (76, Fals
 check("raw battery values for the report", app.battery.raw().get("voltage_now") == "3900000")
 
 # -- theme ---------------------------------------------------------------------
+def gkey(code):
+    """W, T or O as a person would press them: with Ctrl where the screen takes letters."""
+    hz.key(app, code, mods=(K["LCTRL"],) if app.typing else ())
+
+
+
 modes = []
 for _ in range(3):
-    hz.key(app, L["w"]); modes.append(w.T.mode)
+    gkey(L["w"]); modes.append(w.T.mode)
 check("W cycles Auto, Light, Dark", modes == ["light", "dark", "auto"], modes)
 check("the theme is shared in ~/.config/win98-theme", json.load(open(w.THEME_FILE))["mode"] == "auto")
-hz.key(app, L["w"], L["w"]); dark = hz.frame(app); hz.key(app, L["w"]); light = hz.frame(app)
+gkey(L["w"]); gkey(L["w"]); dark = hz.frame(app); gkey(L["w"]); light = hz.frame(app)
 check("dark and light differ", dark.getpixel((100, 100)) != light.getpixel((100, 100)))
 
 # -- Auto follows a custom Gh0st palette (its colours start with #, like comments)
@@ -69,10 +75,10 @@ for name in ("Lightish", "Darkish"):
 check("Auto reads a custom palette's background", got == [False, True], got)
 
 # -- screen off ----------------------------------------------------------------
-hz.key(app, L["t"])
+gkey(L["t"])
 check("T turns the backlight off", open(Z.BACKLIGHT).read().strip() == "0" and app.dark)
 view = app.view
-hz.key(app, L["o"])
+hz.key(app, K["LSHIFT"])
 check("the first key only wakes", not app.dark and app.view == view)
 check("brightness restored", open(Z.BACKLIGHT).read().strip() == "80")
 app.clock.skip(app.s["screen_off"] + 1); app.tick()
@@ -80,7 +86,7 @@ check("screen off after the timeout", app.dark)
 hz.key(app, K["LSHIFT"])
 
 # -- options -------------------------------------------------------------------
-hz.key(app, L["o"])
+gkey(L["o"])
 check("O opens Options", app.view == "options")
 labels = [o.label for o in app.options()]
 n_app = len(app.app_options())
@@ -142,7 +148,7 @@ check("late frames counted", app.perf.late >= 1)
 app.s["perf"] = False
 
 pick_help = [o.label for o in app.options()].index("Controls and help (OK)")
-hz.key(app, L["o"]); app.opt_sel = pick_help; hz.key(app, K["ENTER"])
+gkey(L["o"]); app.opt_sel = pick_help; hz.key(app, K["ENTER"])
 check("help opens", app.view == "help")
 hz.key(app, L["x"])
 check("help scrolls one line per press", app.help_top == 1, app.help_top)
@@ -183,7 +189,7 @@ check("report has every section", all(f"== {s}" in text for s in ("system", "env
                                                                     "battery", "buses", "app", "recent log")))
 check("credentials hidden", "hunter2" not in text and "<hidden>" in text and "10.0.0.2" in text)
 check("a failing diag_lines still gives a report", "diag_lines failed: RuntimeError: boom" in text)
-hz.key(app, L["o"]); app.opt_sel = [o.label for o in app.options()].index("Save diagnostic report (OK)")
+gkey(L["o"]); app.opt_sel = [o.label for o in app.options()].index("Save diagnostic report (OK)")
 before = len(glob.glob(os.path.join(Z.REPORT_DIR, "*.txt")))
 hz.key(app, K["ENTER"]); hz.frame(app)
 check("report from Options", len(glob.glob(os.path.join(Z.REPORT_DIR, "*.txt"))) == before + 1 and "Saved" in app.tip)
@@ -305,7 +311,9 @@ check("Esc again quits", hz.key(capp, K["ESC"]) is False)
 
 # -- the real loop, with keys fed in ----------------------------------------------------------
 lapp = hz.make(Quick)
-lapp.kb.feed((L["o"], 1), (L["o"], 0), (K["ESC"], 1), (K["ESC"], 0), (K["ESC"], 1), (K["ESC"], 0))
+ctrl = [(K["LCTRL"], 1)] if lapp.typing else []
+lapp.kb.feed(*ctrl, (L["o"], 1), (L["o"], 0), *([(K["LCTRL"], 0)] if ctrl else []),
+             (K["ESC"], 1), (K["ESC"], 0), (K["ESC"], 1), (K["ESC"], 0))
 t0 = time.monotonic(); lapp.run()
 check("run(): keys handled and drawn, Esc ends it", lapp.screen.count >= 2 and time.monotonic() - t0 < 2)
 lapp.s["screen_off"] = 120
