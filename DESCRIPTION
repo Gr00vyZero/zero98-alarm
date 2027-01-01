@@ -1,0 +1,4 @@
+A clock with repeating alarms, snooze and a dim bedside mode. Alarms ring on
+the built-in speaker, an M5Stack Buzzer unit (U132) and/or a Vibrator unit
+(U059) on the Grove port, alone or together on a hub. On Gh0st OS it keeps
+running in the background and rings with Snooze and Stop in a notification.

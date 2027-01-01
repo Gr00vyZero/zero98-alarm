@@ -1,0 +1,45 @@
+{
+  "app_name": "Zero98 Alarm",
+  "package_name": "zero98-alarm",
+  "version": "1.2.0-1",
+  "store": {
+    "summary": "Clock and alarms on the speaker, a Buzzer unit and a Vibrator unit",
+    "description": "A clock with repeating alarms (once, every day, weekdays, weekends or any days), snooze, labels and four sounds. Alarms ring on the built-in speaker, an M5Stack Buzzer unit (U132) and/or a Vibrator unit (U059) on the CardputerZero's own Grove port; both units work together on a 1-to-3 hub, with a silent vibrate-only option. The buzzer gets an exact 4 kHz drive and the motor starts gently to spare the Grove 5V rail. Bedside mode keeps a dim clock on screen. On Gh0st OS it keeps running in the background and rings with Snooze and Stop in a notification. Alarms ring while the app is running. Windows 98 look, with light and dark themes (W switches). (Formerly Buzz Alarm.)",
+    "locales": {
+      "ja": {
+        "summary": "スピーカー、ブザーユニット、振動ユニットで鳴る時計とアラーム"
+      },
+      "zh-CN": {
+        "summary": "用扬声器、蜂鸣器单元和振动单元提醒的时钟与闹钟"
+      }
+    },
+    "icon": "store/zero98-alarm_icon.png",
+    "screenshots": [
+      "store/screenshots/screenshot-0.png",
+      "store/screenshots/screenshot-1.png",
+      "store/screenshots/screenshot-2.png",
+      "store/screenshots/screenshot-3.png",
+      "store/screenshots/screenshot-4.png"
+    ],
+    "categories": [
+      "Lifestyle",
+      "Hardware & IoT"
+    ],
+    "permissions": {
+      "camera": false,
+      "microphone": false,
+      "imu": false,
+      "network": false,
+      "additional_hardware": false,
+      "background_service": true,
+      "external_display": false
+    },
+    "author": {
+      "display_name": "R0GUEP1CKLE",
+      "github": "Gr00vyZero"
+    },
+    "source_repo": "https://github.com/Gr00vyZero/zero98-alarm",
+    "license": "MIT",
+    "share_code": "BUZZ"
+  }
+}
